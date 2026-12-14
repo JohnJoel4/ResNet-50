@@ -1,5 +1,7 @@
 # ResNet-50
 
+[**View Experiment Gist**](https://gist.github.com/JohnJoel4/6c901793461812f9182c69f9c351e6ff)
+
 [![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JohnJoel4/ResNet-50/blob/main/notebooks/ResNet50_Experiment.ipynb)
 
 ## Overview
@@ -10,6 +12,7 @@ Classifies an image into one of 1,000 ImageNet categories using a 50-layer resid
 - **Pretrained checkpoint:** `torchvision ResNet-50 with ImageNet-1K pretrained weights`
 - **Training:** This project uses existing pretrained weights for inference. It does not train or fine-tune the model.
 - **Experiment notebook:** [Open in Google Colab](https://colab.research.google.com/github/JohnJoel4/ResNet-50/blob/main/notebooks/ResNet50_Experiment.ipynb)
+- **Experiment Gist:** [View on GitHub Gist](https://gist.github.com/JohnJoel4/6c901793461812f9182c69f9c351e6ff)
 
 ## Run the experiment
 
