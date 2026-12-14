@@ -25,21 +25,22 @@ Classifies an image into one of 1,000 ImageNet categories using a 50-layer resid
 - How long does inference take in your runtime?
 - What are its failure cases and practical limitations?
 
-## Preliminary sample observation (single image)
+## Preliminary three-model comparison (one shared image)
 
-Both models were run on the same golden-retriever sample image. Their top-five ImageNet predictions were:
+The following author-recorded outputs come from the same golden-retriever sample image run through all three pretrained ImageNet classifiers.
 
-| Rank | ResNet-50 prediction | Score | MobileNetV2 prediction | Score |
-|---:|---|---:|---|---:|
-| 1 | Golden retriever | 44.347% | Golden retriever | 37.279% |
-| 2 | Flat-coated retriever | 1.716% | Labrador retriever | 5.398% |
-| 3 | Tennis ball | 0.979% | Saluki | 3.668% |
-| 4 | Labrador retriever | 0.677% | Cocker spaniel | 1.693% |
-| 5 | Irish setter | 0.552% | Irish setter | 1.669% |
+| Rank | ResNet-50 | Score | MobileNetV2 | Score | Vision Transformer | Score |
+|---:|---|---:|---|---:|---|---:|
+| 1 | Golden retriever | 44.347% | Golden retriever | 37.279% | Golden retriever | 85.264% |
+| 2 | Flat-coated retriever | 1.716% | Labrador retriever | 5.398% | Labrador retriever | 12.840% |
+| 3 | Tennis ball | 0.979% | Saluki | 3.668% | Tennis ball | 0.297% |
+| 4 | Labrador retriever | 0.677% | Cocker spaniel | 1.693% | Flat-coated retriever | 0.155% |
+| 5 | Irish setter | 0.552% | Irish setter | 1.669% | Sussex spaniel | 0.094% |
 
-Both models ranked the correct class first for this sample. ResNet-50 assigned it a score 7.068 percentage points higher than MobileNetV2 in this run.
+All three models ranked **golden retriever** first for this sample. The ViT score for that class was 40.917 percentage points above ResNet-50 and 47.985 points above MobileNetV2 in this run.
 
-**How to interpret this:** These are softmax scores for one image, not measured accuracy and not calibrated probabilities. This single example does not establish that one model is more accurate overall. A broader labeled test set is needed for top-1/top-5 accuracy and a controlled timing benchmark.
+**Interpretation:** These values are softmax scores for one image, not measured accuracy or calibrated probabilities. Scores from different architectures are not necessarily directly comparable as confidence measures. This single example does not establish which model is more accurate overall. A larger labeled test set is needed for top-1/top-5 accuracy, and controlled repeated runs are needed for latency comparisons.
+
 
 ## Limitations
 
